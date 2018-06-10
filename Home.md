@@ -1,1 +1,6 @@
-Welcome to the CodeU-Spring-2018 wiki!
+# welcome to The Java Llamas _IMhere!_ wiki
+
+## Design Documents
+[Mentions and Notifications](https://github.com/rebeccaruva/CodeU-Spring-2018/wiki/Mentions-and-Notifications-Design-Doc) by Jordan
+
+[Emojis and Photos](https://github.com/rebeccaruva/CodeU-Spring-2018/wiki/Emojis-and-Photos-Design-Document) by Bex
