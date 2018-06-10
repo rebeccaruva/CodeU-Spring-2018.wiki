@@ -4,7 +4,7 @@ _Status: Draft_
 
 _Author: Rebecca Ruvalcaba_
 
-_Last Updated: 2018-06-08_
+_Last Updated: 2018-06-09_
 
 ## Objective
 The emoji and photo chat features will allow IMhere! users to send more than just plain text in chats. Emojis will be able to be sent and viewed by users through the emoji’s alias typed in the message. Photos will be able to be uploaded from the computer or taken as a screenshot from the user’s personal webcam and sent to the chat. 
