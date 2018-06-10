@@ -1,4 +1,4 @@
-# Emojis and Photos Design Doc
+# Emojis and Photos in Chat
 
 _Status: Draft_
 
