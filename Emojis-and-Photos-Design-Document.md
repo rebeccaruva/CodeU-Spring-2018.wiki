@@ -29,7 +29,7 @@ The user will be able to take a photo and send it in chat. The photo can be capt
 Here are various examples on how getUserMedia() can be utilized in capturing photo and video: https://www.html5rocks.com/en/tutorials/getusermedia/intro/. 
 
 ## Overview
-The emojis will be parsed within ChatServlet.java using the vdurmont/emoji-java library. 
+The emojis will be parsed within ChatServlet.java using the [vdurmont/emoji-java](https://github.com/vdurmont/emoji-java) library. 
 
 The photos uploaded from computer will be uploaded to the server and sent to a specific path through the chat.jsp file. This file is the one running the chat pages, and will be first to encounter user clicks to upload button. Once a photo is uploaded the photo will be passed into the message text box as an image url to be sent to the chat.
 
@@ -39,7 +39,7 @@ The photos taken on the spot will be screenshots from webcam video on chat.jsp u
 ### Emojis in ChatServlet.java
 The emojis will be displayed in the chat after the user’s message has been successfully sent. The emojis can be sent as their own message or be included in a message with text and style. All the user has to do is type an alias within colons, such as :cat:, and the desired emoji will be displayed in the message.
 
-ChatServlet.java is parsing the alias to unicode, and then parsing the unicode to html in order to display in the chat messages. This is parsing is being done using the vdurmont/emoji-java library.
+ChatServlet.java is parsing the alias to unicode, and then parsing the unicode to html in order to display in the chat messages. This is parsing is being done using the [vdurmont/emoji-java](https://github.com/vdurmont/emoji-java) library.
 
 ![emojis being displaying in chat messages](https://www.dropbox.com/s/tbcm4us928gt5p8/imhere%20chat.png?raw=1)
 
@@ -50,7 +50,7 @@ The chat.jsp page will have a button next to the message text box. The button wi
 
 ![photo upload button example](https://www.dropbox.com/s/ic5az6iafzcu5ac/camera.png?raw=1)
 
-_Example of camera button, source._
+_Example of camera button, [source](http://www.erode-sengunthar.ac.in/kaninifest2k17/index.php)._
 
 
 ![chat example with upload button](https://www.dropbox.com/s/w5z4zi8rezu3cpe/chat_with_upload_button.jpg?raw=1)
@@ -68,4 +68,4 @@ A photo can be taken using HTML5’s getUserMedia() in the chat.jsp file. The us
 _Example of how the user will decide between uploading from the computer vs taking a photo._
 
 ## Caveats
-There are many ways the live feed from the webcam could be obtained, including using a library that wraps OpenCV for Java or using pure JavaScript. The simple way to take a photo and use it in a message will be to just grab it from the user right then and there to send within the message. getUserMedia() seems like it should do the trick, if not then the java library sarxos/webcam-capture also seems promising.
+There are many ways the live feed from the webcam could be obtained, including using a library that wraps OpenCV for Java or using pure JavaScript. The simple way to take a photo and use it in a message will be to just grab it from the user right then and there to send within the message. getUserMedia() seems like it should do the trick, if not then the java library [sarxos/webcam-capture](https://github.com/sarxos/webcam-capture) also seems promising.
