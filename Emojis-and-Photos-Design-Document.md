@@ -69,7 +69,7 @@ _Large single emojis vs. regular size emojis in chat messages._
 
 
 ### Adding a Photo to a Chat Message
-The chat.jsp page will have a button next to the message text box. The button will be a simple line art of a camera, signifying it is the photo upload button. Once the button is clicked on, a box will pop up prompting the user to either upload a photo from their computer or take one using their webcam.
+The chat.jsp page will have a button next to the message text box. For now this button acts as a precedent needed to link photos. Eventually the button will be used to popup a modal prompting the user to either upload a photo from their computer or take one using their webcam.
 
 ![photo upload button](https://www.dropbox.com/s/0h5y13aejva8iiu/Screen%20Shot%202018-07-20%20at%207.00.11%20AM.png?raw=1)
 
