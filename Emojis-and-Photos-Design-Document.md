@@ -76,12 +76,16 @@ The chat.jsp page will have a button next to the message text box. The button wi
 _camera button icon, [source](http://www.fontawesome.com)._
 
 
-![chat example with upload button](https://www.dropbox.com/s/w5z4zi8rezu3cpe/chat_with_upload_button.jpg?raw=1)
+![Camera button being displayed next to message text box.](https://www.dropbox.com/s/1kx50fflrmkx2bz/Screen%20Shot%202018-07-20%20at%207.06.34%20AM.png?raw=1)
 
-_Example of camera button displayed next to message text box._
+_Camera button being displayed next to message text box._
 
 #### Linking the Photo in Message
 A photo may be linked in the message itself after the camera button is pressed. The camera button will add on to the text field input and automatically the cursor will sit at the end of the textbox’s input ready for a link to be pasted. A photo linked will only appear as a photo if it is a valid URL, a valid image URL, and is preceded by “photo link: ”, which is exactly what the camera button helps the user out with.
+
+![highlighted text both with photo link input](https://www.dropbox.com/s/nehfgiv6baq1mr5/Screen%20Shot%202018-07-20%20at%207.06.48%20AM.png?raw=1)
+
+_Camera button being displayed next to message text box after being pushed._
 
 #### Sending the Photo Uploaded
 Once the photo is uploaded to the cloud storage bucket, the link to the photo will be sent through the message box. The Message class will have a new property identifying a photo message and will include the image link in a <img> tag to show up along with other messages in the chat.
@@ -91,10 +95,24 @@ A photo can be taken using HTML5’s getUserMedia() in the chat.jsp file. The us
 
 ![example of chat displaying the options of uploading a photo from the computer or taking a photo](https://www.dropbox.com/s/sjk54kryyppv32t/chat_with_upload_options%20%282%29.jpg?raw=1)
 
-_Example of how the user will decide between uploading from the computer vs taking a photo._
+_Original concept of how the user will be prompted to decide between uploading from the computer vs taking a photo._
 
 #### Displaying shared photos 
 Once a photo is shared in a chat conversation it will be viewable on the shared photos page of that specific chat. A blue chevron arrow button displayed next to the chat name will take the user to the shared photos page once clicked. Users can save photos to their own computer from the page and go back to the chat conversation by clicking the arrow back.
 
+![button to shared photos page](https://www.dropbox.com/s/exaj4zt36ldnh5g/Screen%20Shot%202018-07-20%20at%207.00.36%20AM.png?raw=1)
+
+_The blue arrow next to the chat name allows the user to access the shared photos page._
+
+![button to shared photos page on hover](https://www.dropbox.com/s/cs7vtzvbw2nij6z/Screen%20Shot%202018-07-20%20at%207.00.47%20AM.png?raw=1)
+
+_The same blue arrow to go to the shared photos page when user hovers over arrow._
+
+![example shared photos page](https://www.dropbox.com/s/yafp7qm2x6jaq0z/Screen%20Shot%202018-07-20%20at%207.29.41%20AM.png?raw=1)
+
+_The shared images will be viewable on a grid system. The users will be able to save images and go back to chat by clicking the reversed blue arrow._
+
 ## Caveats
+The images will not be able to be saved to the local folder, since that only works on a local server. To keep the images logged they need to be saved to a cloud storage bucket.
+
 There are many ways the live feed from the webcam could be obtained, including using a library that wraps OpenCV for Java or using pure JavaScript. The simple way to take a photo and use it in a message will be to just grab it from the user right then and there to send within the message. getUserMedia() seems like it should do the trick, if not then the java library [sarxos/webcam-capture](https://github.com/sarxos/webcam-capture) also seems promising.
