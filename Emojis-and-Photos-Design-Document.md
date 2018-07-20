@@ -63,13 +63,17 @@ _First look at emojis displayed in a chat conversation called emojis_heaven._
 #### Special Single Emoji in Message
 A message in chat displaying a single emoji will not display as all other messages in chat. If a message only contains a single, valid emoji, then the emoji will be displayed at 250% of the original size. A method in ChatServlet.java will take in the message as a parameter, and if found to be a valid, single emoji the emoji will be displayed with a <span> tag styled at 250% size.
 
+![special single emoji is bigger](https://www.dropbox.com/s/0h5y13aejva8iiu/Screen%20Shot%202018-07-20%20at%207.00.11%20AM.png?raw=1)
+
+_Large single emojis vs. regular size emojis in chat messages._
+
 
 ### Adding a Photo to a Chat Message
 The chat.jsp page will have a button next to the message text box. The button will be a simple line art of a camera, signifying it is the photo upload button. Once the button is clicked on, a box will pop up prompting the user to either upload a photo from their computer or take one using their webcam.
 
-![photo upload button example](https://www.dropbox.com/s/ic5az6iafzcu5ac/camera.png?raw=1)
+![photo upload button](https://www.dropbox.com/s/q8pe0enpycukh7m/Screen%20Shot%202018-07-20%20at%206.34.55%20AM.png?raw=1)
 
-_Example of camera button, [source](http://www.erode-sengunthar.ac.in/kaninifest2k17/index.php)._
+_camera button icon, [source](http://www.fontawesome.com)._
 
 
 ![chat example with upload button](https://www.dropbox.com/s/w5z4zi8rezu3cpe/chat_with_upload_button.jpg?raw=1)
