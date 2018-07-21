@@ -17,10 +17,12 @@ The new feature will also include translation for conversations between two user
 ## **Overview**
 The user can press a “Check Tone” button on the text bar before sending their message that checks their message’s language and warns of unprofessional tone. A future goal is to have a list of suggestions for improvement appear if suggestions for such a message exists. To add to the business aspect of the app, the new feature will also include translation for conversations between two users of different origins, a frequent occurrence in the business world. The goal is a conversation that would appear in the first user and second user’s languages on their respective screens, rather than having the same message appear twice in a row in the two different languages. Finally, the check ability will be available for users of all languages to tie into the translation element. 
 
+_Prototype Suggestions_
 ![Prototype Suggestions](https://i.imgur.com/HP5fpuo.png)
-Prototype Suggestions
+
+_Conversations UI with Dropdown Language List_
 ![Conversations UI with Dropdown Language List](https://i.imgur.com/w452DOQ.png)
-Conversations UI with Dropdown Language List
+
 
 ## **Detailed Design**
 ### **API Configuration**
@@ -87,8 +89,9 @@ public static ArrayList<String> offerSuggestions(String text, int score){}
 
 The method will return a list of any suggestions it can find. To generate the list of suggestions, the original text will be added to a Suggestions table in the Datastore with attributes Original Message, New Message, and Sentiment. At first, no suggestions will be available, but as users begin editing their messages to fix tone and click the check button again, the table will be updated with the New Message associated with the Original Message and record the sentiment value of this New Message in the Sentiment attribute. To match the New Message to the Original Message, the `offerSuggestions` method will track when the score is greater than -0.4; at this point, the Message argument will be added to the New Message column. In the future, I may analyze the Message and New Message more deeply, checking that salience and syntax are similar, to ensure that the New Message does in fact replace the original Message. The Message object will have a new attribute suggestions, a list that stores Suggestion objects. Suggestion objects store the text and the number of uses of the text, which increments as the text is used. The top 3 most used suggestions will be shown on the page.  
 
+_Checking tone of message_
 ![Checking tone of message](https://i.imgur.com/DLH5gc4.png)
-Checking tone of message
+
 
 ### **Translation**
 
@@ -133,10 +136,12 @@ A snippet of the Message table in the Datastore:
 
 Tone will be checked in the English translation of Messages. Should a User choose to check their message, the corresponding message in the messages-en column will be accessed and checked for professional tone using the above check methods. 
 
+_User chatting in English_
 ![User chatting in English](https://i.imgur.com/yiX1aLI.png)
-User chatting in English
+
+_With user chatting in Spanish_
 ![With user chatting in Spanish](https://i.imgur.com/7xwuWvT.png)
-With user chatting in Spanish
+
 
 ## **Caveats** 
 
