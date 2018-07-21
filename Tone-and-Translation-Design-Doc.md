@@ -15,10 +15,8 @@ The chat app that this feature is building on is available [here](https://alisha
 
 The new feature will also include translation for conversations between two users of different origins, a frequent occurrence in the business world.
 
-## **Overview **
+## **Overview**
 The user can press a “Check Tone” button on the text bar before sending their message that checks their message’s language and warns of unprofessional tone. A future goal is to have a list of suggestions for improvement appear if suggestions for such a message exists. To add to the business aspect of the app, the new feature will also include translation for conversations between two users of different origins, a frequent occurrence in the business world. The goal is a conversation that would appear in the first user and second user’s languages on their respective screens, rather than having the same message appear twice in a row in the two different languages. Finally, the check ability will be available for users of all languages to tie into the translation element. 
-
-***
 
 ## **Detailed Design**
 ### **API Configuration**
@@ -107,8 +105,6 @@ Translation translation =
 **Checking for Tone with Translation**
 
 Tone will be checked in the English translation of Messages. Should a User choose to check their message, the corresponding message in the Messages-English table will be accessed (the same index as the original Message) and checked for professional tone using the above check methods. 
-
-***
 
 ## **Caveats** 
 
