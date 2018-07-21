@@ -18,7 +18,7 @@ The new feature will also include translation for conversations between two user
 ## **Overview**
 The user can press a “Check Tone” button on the text bar before sending their message that checks their message’s language and warns of unprofessional tone. A future goal is to have a list of suggestions for improvement appear if suggestions for such a message exists. To add to the business aspect of the app, the new feature will also include translation for conversations between two users of different origins, a frequent occurrence in the business world. The goal is a conversation that would appear in the first user and second user’s languages on their respective screens, rather than having the same message appear twice in a row in the two different languages. Finally, the check ability will be available for users of all languages to tie into the translation element. 
 
-![](https://drive.google.com/file/d/1meY-CqyDThSpGC-9DPmyKs3M-FXGdZ3Q/view?usp=sharing)
+![](https://imgur.com/a/BOu0eLL)
 
 ## **Detailed Design**
 ### **API Configuration**
