@@ -1,8 +1,7 @@
 # Design Doc: Professional Tone and Translation 
 Author: Alisha Nanda
-Last Updated: 2018-06-21 
 
-***
+Last Updated: 2018-06-21 
 
 ## **Objective** 
 Given that the audience is using this chat app for business and professional purposes, the objective of this feature is to check for professional tone in messages and translate conversations between users of different origins.
