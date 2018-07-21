@@ -7,7 +7,7 @@
 Given that the audience is using this chat app for business and professional purposes, the objective of this feature is to check for professional tone in messages and translate conversations between users of different origins.
 
 
-## **Background **
+## **Background**
 The chat app that this feature is building on is available [here](https://alisha-imhere.appspot.com/). The first feature will monitor users’ messages for unprofessional tone, including inappropriate language and excessively negative sentiments, using sentiment analysis. 
 
 * _Inappropriate Language:_ The use of profanity in a business environment. 
