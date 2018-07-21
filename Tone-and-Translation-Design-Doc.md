@@ -18,7 +18,8 @@ The new feature will also include translation for conversations between two user
 ## **Overview**
 The user can press a “Check Tone” button on the text bar before sending their message that checks their message’s language and warns of unprofessional tone. A future goal is to have a list of suggestions for improvement appear if suggestions for such a message exists. To add to the business aspect of the app, the new feature will also include translation for conversations between two users of different origins, a frequent occurrence in the business world. The goal is a conversation that would appear in the first user and second user’s languages on their respective screens, rather than having the same message appear twice in a row in the two different languages. Finally, the check ability will be available for users of all languages to tie into the translation element. 
 
-![](https://i.imgur.com/HP5fpuo.png)
+![Prototype Suggestions](https://i.imgur.com/HP5fpuo.png)
+![Conversations UI with Dropdown Language List](https://i.imgur.com/w452DOQ.png)
 
 ## **Detailed Design**
 ### **API Configuration**
@@ -85,6 +86,8 @@ public static ArrayList<String> offerSuggestions(boolean bool, Message msg){}
 
 Should the boolean equal false, the method will return a list of any suggestions it can find. Otherwise, the original Message will be returned. To generate the list of suggestions, when the method is invoked with a false boolean, the original Message will be added to a Suggestions table in the Datastore with attributes Original Message, New Message, and Sentiment. At first, no suggestions will be available, but as users begin editing their messages to fix tone and click the check button again, the table will be updated with the New Message associated with the Original Message and record the sentiment value of this New Message in the Sentiment attribute. To match the New Message to the Original Message, the `offerSuggestions` method will track when the boolean changes from false to true; at this point, the Message argument will be added to the New Message column. In the future, I may analyze the Message and New Message more deeply, checking that salience and syntax are similar, to ensure that the New Message does in fact replace the original Message.
 
+![Checking tone of message](https://i.imgur.com/DLH5gc4.png)
+
 ### **Translation**
 
 **Translating the Conversation**
@@ -107,6 +110,9 @@ Translation translation =
 **Checking for Tone with Translation**
 
 Tone will be checked in the English translation of Messages. Should a User choose to check their message, the corresponding message in the Messages-English table will be accessed (the same index as the original Message) and checked for professional tone using the above check methods. 
+
+![User chatting in English](https://i.imgur.com/yiX1aLI.png)
+![With user chatting in Spanish](https://i.imgur.com/7xwuWvT.png)
 
 ## **Caveats** 
 
