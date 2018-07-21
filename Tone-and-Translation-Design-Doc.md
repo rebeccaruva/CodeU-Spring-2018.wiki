@@ -78,7 +78,7 @@ A sample code snippet to do so:
 
 	`Sentiment sentiment = language.analyzeSentiment(text).getDocumentSentiment()`
 
-It then checks the score against a series of parameters. A score of -0.4 to -1 suggests a strongly negative tone and returns "Please consider re-phrasing. This may not come across as professional.", while anything higher than -0.4 returns "Sounds professional!". In the future, I may look more deeply into more specific/targeted checks for professional tone.
+It then checks the score against a series of parameters. A score of -0.3 to -1 suggests a strongly negative tone and returns "Please consider re-phrasing. This may not come across as professional.", while anything higher than -0.3 returns "Sounds professional!". In the future, I may look more deeply into more specific/targeted checks for professional tone.
 
 _Returning the Suggestions_ **TODO**
 
