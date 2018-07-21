@@ -149,7 +149,7 @@ _With user chatting in Spanish_
 
 ## **Caveats** 
 
-Warning: These APIs are slow to start, but once you start checking and translating often, things process quickly.
+**Warning:** These APIs are slow to start, but once you start checking and translating often, things process quickly.
 
 Things to watch for in creating this feature include making sure to put messages in the User’s native language in the activity feed as well and how to deal with an empty list of suggestions. Something else to look out for is the possibility that the User simply deletes their Message and writes something completely different, rather than just changing their original Message, when inputting the new message into the table. This, as mentioned above, will require additional analysis that I may add later, but for now, I am assuming they are changing their original Message every time. 
 
