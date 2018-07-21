@@ -1,11 +1,10 @@
 # Design Doc: Professional Tone and Translation 
 **Author:** Alisha Nanda
 
-**Last Updated:** 2018-06-21 
+**Last Updated:** 2018-07-20 
 
 ## **Objective** 
 Given that the audience is using this chat app for business and professional purposes, the objective of this feature is to check for professional tone in messages and translate conversations between users of different origins.
-
 
 ## **Background**
 The chat app that this feature is building on is available [here](https://alisha-imhere.appspot.com/). The first feature will monitor users’ messages for unprofessional tone, including inappropriate language and excessively negative sentiments, using sentiment analysis. 
@@ -19,7 +18,9 @@ The new feature will also include translation for conversations between two user
 The user can press a “Check Tone” button on the text bar before sending their message that checks their message’s language and warns of unprofessional tone. A future goal is to have a list of suggestions for improvement appear if suggestions for such a message exists. To add to the business aspect of the app, the new feature will also include translation for conversations between two users of different origins, a frequent occurrence in the business world. The goal is a conversation that would appear in the first user and second user’s languages on their respective screens, rather than having the same message appear twice in a row in the two different languages. Finally, the check ability will be available for users of all languages to tie into the translation element. 
 
 ![Prototype Suggestions](https://i.imgur.com/HP5fpuo.png)
+Prototype Suggestions
 ![Conversations UI with Dropdown Language List](https://i.imgur.com/w452DOQ.png)
+Conversations UI with Dropdown Language List
 
 ## **Detailed Design**
 ### **API Configuration**
@@ -59,43 +60,60 @@ Documentation found [here](https://cloud.google.com/natural-language/docs/quicks
 
 **Check Button**
 
-The check button will be positioned below the text editing box. When clicked, the button will send a request to a `NaturalLanguageProcessing` class that carries out the checking. I also plan on adding automatic checking when the enter button is pressed in the future, but for now, a button will suffice.
+The check button will be positioned below the text editing box. When clicked, the button will send a request to a `NaturalLanguageProcessing` class that carries out the checking. 
 
 **Sentiment Analysis**
 
 _Checking Sentiment_
 
-A new class called `NaturalLanguageProcessing` will perform all of the checking. A method _checkSentiment_ that takes in a Message and User will use Google Cloud’s Natural Language API to run a sentiment analysis on the Message, giving an int score representing the sentiment value of the overall Message. 
+A new class called `NaturalLanguageProcessing` will perform all of the checking. A method `checkTone` that takes in a String will use Google Cloud’s Natural Language API to run a sentiment analysis on the text, giving an int score representing the sentiment value of the overall Message. 
 
 ```java
-public static boolean checkSentiment (Message msg, User user){}
+public static String checkSentiment (String text){}
 ```
 
 A sample code snippet to do so:
 
-	`language.analyzeSentiment(text).getDocumentSentiment()`
+	`Sentiment sentiment = language.analyzeSentiment(text).getDocumentSentiment()`
 
-It then checks it against a series of parameters, returning a boolean indicating a professional tone or unprofessional tone. A score of -0.25 to -1 suggests a negative tone and returns false, while anything higher than -0.25 returns true. In the future, I may look more deeply into more checks for professional tone.
+It then checks the score against a series of parameters. A score of -0.4 to -1 suggests a strongly negative tone and returns "Please consider re-phrasing. This may not come across as professional.", while anything higher than -0.4 returns "Sounds professional!". In the future, I may look more deeply into more specific/targeted checks for professional tone.
 
-_Returning the Suggestions_
+_Returning the Suggestions_ **TODO**
 
-The boolean returned by checkSentiment will be passed to another method called `offerSuggestions`, along with the original Message. 
+If the score is between -0.4 and -1, `checkTone` will call another method called `offerSuggestions`, passing the text and the score. 
 ```java
-public static ArrayList<String> offerSuggestions(boolean bool, Message msg){}
+public static ArrayList<String> offerSuggestions(String text, int score){}
 ```
 
-Should the boolean equal false, the method will return a list of any suggestions it can find. Otherwise, the original Message will be returned. To generate the list of suggestions, when the method is invoked with a false boolean, the original Message will be added to a Suggestions table in the Datastore with attributes Original Message, New Message, and Sentiment. At first, no suggestions will be available, but as users begin editing their messages to fix tone and click the check button again, the table will be updated with the New Message associated with the Original Message and record the sentiment value of this New Message in the Sentiment attribute. To match the New Message to the Original Message, the `offerSuggestions` method will track when the boolean changes from false to true; at this point, the Message argument will be added to the New Message column. In the future, I may analyze the Message and New Message more deeply, checking that salience and syntax are similar, to ensure that the New Message does in fact replace the original Message.
+The method will return a list of any suggestions it can find. To generate the list of suggestions, the original text will be added to a Suggestions table in the Datastore with attributes Original Message, New Message, and Sentiment. At first, no suggestions will be available, but as users begin editing their messages to fix tone and click the check button again, the table will be updated with the New Message associated with the Original Message and record the sentiment value of this New Message in the Sentiment attribute. To match the New Message to the Original Message, the `offerSuggestions` method will track when the score is greater than -0.4; at this point, the Message argument will be added to the New Message column. In the future, I may analyze the Message and New Message more deeply, checking that salience and syntax are similar, to ensure that the New Message does in fact replace the original Message. The Message object will have a new attribute suggestions, a list that stores Suggestion objects. Suggestion objects store the text and the number of uses of the text, which increments as the text is used. The top 3 most used suggestions will be shown on the page.  
 
 ![Checking tone of message](https://i.imgur.com/DLH5gc4.png)
+Checking tone of message
 
 ### **Translation**
 
 **Translating the Conversation**
 
-To translate the conversations, users will be asked for their language preference (with English as the default) on their profile page. Each Message will be stored in a variable number of tables in the Datastore, one for each language that users of the app are using. When the jsp file is run, it will choose the table to use for representing Messages by looking at the User’s language preference (another attribute to the User object). A translate method in the `NaturalLanguageProcessing` class will take in a Message and User and use Google Cloud’s Translate API to translate the Message into the appropriate language for the User, then add the translated Message to the corresponding table or create a new table if a table for the language does not exist yet. The tables will be labelled as “Messages-[language],” for easy searching. 
+To translate the conversations, users will be able to choose their language preference (with English as the default) on the "Conversations" page. Each Message will be stored in a set number of columns in the Datastore, one for each language that users of the app can use, named "message-[language]". Right now, this is limited to a few languages widely used in the business world, but can be easily scaled. The mappings of full language name and short name will be stored in a class called `LanguageDictionary`. Simply add a mapping to the class to increase the number of languages. When the jsp file is run, it will choose the String to use for representing Messages by looking at the User’s language preference (another attribute to the User object). The Message object also has a HashMap attribute that maps language to message translation, and `getTranslation` and `addTranslation` to get and add translations to the HashMap.
+
+Here is a code sample of storing the HashMap in the database:
+```java
+HashMap<String, String> translations = (new LanguageDictionary()).getDict();
+String property = "";
+// adds columns for each language and puts values from map into columns where exist
+for (String key : translations.keySet()) {
+  property = "message-" + key;
+  if (message.getTranslation(key) != null)
+    messageEntity.setProperty(property, message.getTranslation(key));
+  else {
+    messageEntity.setProperty(property, null);
+  }
+}
+```
+A translate method in the `NaturalLanguageProcessing` class will take in a String, sourceLanguage,and targetLanguage and use Google Cloud’s Translate API to translate the text into the appropriate language for the User, then add the translated Message to the HashMap in the correct Message object. The tables will be labelled as “messages-[language]” in the Datastore for easy searching. 
 
 ```java
-public static void translate(Message msg, User user){}
+public static void translate(String text, String sourceLanguage, String targetLanguage){}
 ```
 
 A sample code snippet:
@@ -104,16 +122,35 @@ Translation translation =
         translate.translate(
             text,
             TranslateOption.sourceLanguage("en"),
-            TranslateOption.targetLanguage("ru"));
+            TranslateOption.targetLanguage(targetLanguage));
 ```
+
+A snippet of the Message table in the Datastore:
+
+![](https://i.imgur.com/MOkWUfl.png)
 
 **Checking for Tone with Translation**
 
-Tone will be checked in the English translation of Messages. Should a User choose to check their message, the corresponding message in the Messages-English table will be accessed (the same index as the original Message) and checked for professional tone using the above check methods. 
+Tone will be checked in the English translation of Messages. Should a User choose to check their message, the corresponding message in the messages-en column will be accessed and checked for professional tone using the above check methods. 
 
 ![User chatting in English](https://i.imgur.com/yiX1aLI.png)
+User chatting in English
 ![With user chatting in Spanish](https://i.imgur.com/7xwuWvT.png)
+With user chatting in Spanish
 
 ## **Caveats** 
 
-Things to watch for in creating this feature include making sure to put messages in the User’s native language in the activity feed as well and how to deal with an empty list of suggestions. Something else to look out for is the possibility that the User simply deletes their Message and writes something completely different, rather than just changing their original Message, when inputting the new message into the table. This, as mentioned above, will require additional analysis that I may add later, but for now, I am assuming they are changing their original Message every time. I am not attempting to translate the entire app at this time, as it is beyond the scope of the Conversations tab that I am trying to focus on. I am also avoiding deeper NLP until I finish a barebones feature to focus on function before I focus on the more mathematics-centered problems. 
+Warning: These APIs are slow to start, but once you start checking and translating often, things process quickly.
+
+Things to watch for in creating this feature include making sure to put messages in the User’s native language in the activity feed as well and how to deal with an empty list of suggestions. Something else to look out for is the possibility that the User simply deletes their Message and writes something completely different, rather than just changing their original Message, when inputting the new message into the table. This, as mentioned above, will require additional analysis that I may add later, but for now, I am assuming they are changing their original Message every time. I am not attempting to translate the entire app at this time, as it is beyond the scope of the Conversations tab that I am trying to focus on. I also think the chat feature is most important for translation. The rest is easy once this part is implemented. I am also avoiding deeper NLP until I finish a barebones feature to focus on function before I focus on the more mathematics-centered problems. 
+
+## **For Developers: Configuring for Devserver**
+
+To change the code in this repo or host it in localhost, there are a few steps you must take:
+
+1. Search in start menu "environment variables" -> click on "edit system environment variables" -> click "environment variables" in "advanced" tab
+2. In User variables click "New" -> Name = "GOOGLE_APPLICATION_CREDENTIALS", Value = path to where you plan to store IMhere.json file (contains credentials and automatically generated by code)
+3. In System variables click "New" -> Name = "PRIVATE_KEY", Value = the part that says -----BEGIN PRIVATE KEY----- to the part that says -----END PRIVATE KEY\n in the IMhere.json file that was in an earlier commit (or message me for it).
+4. Go to codeu -> configuration -> JsonConfiguration file. Where it says "C:\Users\alish\OneDrive\CodeU-Spring-2018\IMhere.json" replace with what you put in your value for the GOOGLE_APPLICATION_CREDENTIALS variable.
+5. Last step I promise!! Right now in ServerStartupListener, there is a commented out section that calls a JsonConfiguration function that creates the file. There is also the same command in the NaturalLanguageProcessingTest. However, not all tests work currently so you may want to run -DskipTests=true, in which case make sure to uncomment the section in ServerStartupListener if the IMhere.json has not been created yet!
+
