@@ -5,4 +5,4 @@
 
 [Emojis and Photos](https://github.com/rebeccaruva/CodeU-Spring-2018/wiki/Emojis-and-Photos-Design-Document) by Bex
 
-[Tone and Translation](https://github.com/rebeccaruva/CodeU-Spring-2018/wiki/Tone-and-Translation-Design-Doc) by Alisha Nanda
+[Tone and Translation](https://github.com/rebeccaruva/CodeU-Spring-2018/wiki/Tone-and-Translation-Design-Doc) by Alisha
