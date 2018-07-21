@@ -87,7 +87,9 @@ If the score is between -0.4 and -1, `checkTone` will call another method called
 public static ArrayList<String> offerSuggestions(String text, int score){}
 ```
 
-The method will return a list of any suggestions it can find. To generate the list of suggestions, the original text will be added to a Suggestions table in the Datastore with attributes Original Message, New Message, and Sentiment. At first, no suggestions will be available, but as users begin editing their messages to fix tone and click the check button again, the table will be updated with the New Message associated with the Original Message and record the sentiment value of this New Message in the Sentiment attribute. To match the New Message to the Original Message, the `offerSuggestions` method will track when the score is greater than -0.4; at this point, the Message argument will be added to the New Message column. In the future, I may analyze the Message and New Message more deeply, checking that salience and syntax are similar, to ensure that the New Message does in fact replace the original Message. The Message object will have a new attribute suggestions, a list that stores Suggestion objects. Suggestion objects store the text and the number of uses of the text, which increments as the text is used. The top 3 most used suggestions will be shown on the page.  
+The method will return a list of any suggestions it can find. To generate the list of suggestions, the original text will be added to a Suggestions table in the Datastore with attributes Original Message, New Message, and Sentiment. At first, no suggestions will be available, but as users begin editing their messages to fix tone and click the check button again, the table will be updated with the New Message associated with the Original Message and record the sentiment value of this New Message in the Sentiment attribute. 
+
+To match the New Message to the Original Message, the `offerSuggestions` method will track when the score is greater than -0.4; at this point, the Message argument will be added to the New Message column. In the future, I may analyze the Message and New Message more deeply, checking that salience and syntax are similar, to ensure that the New Message does in fact replace the original Message. The Message object will have a new attribute suggestions, a list that stores Suggestion objects. Suggestion objects store the text and the number of uses of the text, which increments as the text is used. The top 3 most used suggestions will be shown on the page.  
 
 _Checking tone of message_
 ![Checking tone of message](https://i.imgur.com/DLH5gc4.png)
@@ -97,7 +99,9 @@ _Checking tone of message_
 
 **Translating the Conversation**
 
-To translate the conversations, users will be able to choose their language preference (with English as the default) on the "Conversations" page. Each Message will be stored in a set number of columns in the Datastore, one for each language that users of the app can use, named "message-[language]". Right now, this is limited to a few languages widely used in the business world, but can be easily scaled. The mappings of full language name and short name will be stored in a class called `LanguageDictionary`. Simply add a mapping to the class to increase the number of languages. When the jsp file is run, it will choose the String to use for representing Messages by looking at the User’s language preference (another attribute to the User object). The Message object also has a HashMap attribute that maps language to message translation, and `getTranslation` and `addTranslation` to get and add translations to the HashMap.
+To translate the conversations, users will be able to choose their language preference (with English as the default) on the "Conversations" page. Each Message will be stored in a set number of columns in the Datastore, one for each language that users of the app can use, named "message-[language]". Right now, this is limited to a few languages widely used in the business world, but can be easily scaled. The mappings of full language name and short name will be stored in a class called `LanguageDictionary`. Simply add a mapping to the class to increase the number of languages. 
+
+When the jsp file is run, it will choose the String to use for representing Messages by looking at the User’s language preference (another attribute to the User object). The Message object also has a HashMap attribute that maps language to message translation, and `getTranslation` and `addTranslation` to get and add translations to the HashMap.
 
 Here is a code sample of storing the HashMap in the database:
 ```java
@@ -130,7 +134,7 @@ Translation translation =
 
 A snippet of the Message table in the Datastore:
 
-![](https://i.imgur.com/MOkWUfl.png)
+![](https://i.imgur.com/bdAEdQ3.png)
 
 **Checking for Tone with Translation**
 
@@ -147,7 +151,9 @@ _With user chatting in Spanish_
 
 Warning: These APIs are slow to start, but once you start checking and translating often, things process quickly.
 
-Things to watch for in creating this feature include making sure to put messages in the User’s native language in the activity feed as well and how to deal with an empty list of suggestions. Something else to look out for is the possibility that the User simply deletes their Message and writes something completely different, rather than just changing their original Message, when inputting the new message into the table. This, as mentioned above, will require additional analysis that I may add later, but for now, I am assuming they are changing their original Message every time. I am not attempting to translate the entire app at this time, as it is beyond the scope of the Conversations tab that I am trying to focus on. I also think the chat feature is most important for translation. The rest is easy once this part is implemented. I am also avoiding deeper NLP until I finish a barebones feature to focus on function before I focus on the more mathematics-centered problems. 
+Things to watch for in creating this feature include making sure to put messages in the User’s native language in the activity feed as well and how to deal with an empty list of suggestions. Something else to look out for is the possibility that the User simply deletes their Message and writes something completely different, rather than just changing their original Message, when inputting the new message into the table. This, as mentioned above, will require additional analysis that I may add later, but for now, I am assuming they are changing their original Message every time. 
+
+I am not attempting to translate the entire app at this time, as it is beyond the scope of the Conversations tab that I am trying to focus on. I also think the chat feature is most important for translation. The rest is easy once this part is implemented. I am avoiding deeper NLP as well until I finish a barebones feature to focus on function before I focus on the more mathematics-centered problems. 
 
 ## **For Developers: Configuring for Devserver**
 
