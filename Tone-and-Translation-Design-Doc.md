@@ -58,7 +58,7 @@ Documentation found [here](https://cloud.google.com/natural-language/docs/quicks
 2. Create a service account key in the GCP console and download the resulting JSON file.
 3. Add an environment variable to PATH called GOOGLE_APPLICATION_CREDENTIALS and set it to the path to the JSON file.
 
-### **Checking for Tone**
+### **Checking for Tone** NOT ALWAYS ACCURATE
 
 **Check Button**
 
