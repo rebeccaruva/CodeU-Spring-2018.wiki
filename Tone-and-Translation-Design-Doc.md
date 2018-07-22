@@ -101,23 +101,23 @@ _Checking tone of message_
 
 To translate the conversations, users will be able to choose their language preference (with English as the default) on the "Conversations" page. Each Message will be stored in a set number of columns in the Datastore, one for each language that users of the app can use, named "message-[language]". Right now, this is limited to a few languages widely used in the business world, but can be easily scaled. The mappings of full language name and short name will be stored in a class called `LanguageDictionary`. Simply add a mapping to the class to increase the number of languages. 
 
-When the jsp file is run, it will choose the String to use for representing Messages by looking at the User’s language preference (another attribute to the User object). The Message object also has a HashMap attribute that maps language to message translation, and `getTranslation` and `addTranslation` to get and add translations to the HashMap.
+When the jsp file is run, it will choose the String to use for representing Messages by looking at the User’s language preference (another attribute to the User object). The Message object has methods `getTranslation` and `addTranslation` to get and add translations to the DataStore.
 
-Here is a code sample of storing the HashMap in the database:
+Here is a code sample of storing the different columns in the database:
 ```java
 HashMap<String, String> translations = (new LanguageDictionary()).getDict();
 String property = "";
 // adds columns for each language and puts values from map into columns where exist
 for (String key : translations.keySet()) {
   property = "message-" + key;
-  if (message.getTranslation(key) != null)
-    messageEntity.setProperty(property, message.getTranslation(key));
+  if (message.getTranslation(key).equals("en"))
+    messageEntity.setProperty(property, message.getContent());
   else {
     messageEntity.setProperty(property, null);
   }
 }
 ```
-A translate method in the `NaturalLanguageProcessing` class will take in a String, sourceLanguage,and targetLanguage and use Google Cloud’s Translate API to translate the text into the appropriate language for the User, then add the translated Message to the HashMap in the correct Message object. The tables will be labelled as “messages-[language]” in the Datastore for easy searching. 
+A translate method in the `NaturalLanguageProcessing` class will take in a String, sourceLanguage,and targetLanguage and use Google Cloud’s Translate API to translate the text into the appropriate language for the User, then add the translated Message to the Datastore in the correct column. The columns will be labelled as “messages-[language]” in the Datastore for easy searching. 
 
 ```java
 public static void translate(String text, String sourceLanguage, String targetLanguage){}
@@ -138,7 +138,7 @@ A snippet of the Message table in the Datastore:
 
 **Checking for Tone with Translation**
 
-Tone will be checked in the English translation of Messages. Should a User choose to check their message, the corresponding message in the messages-en column will be accessed and checked for professional tone using the above check methods. 
+Tone will be checked in the English translation of Messages. Should a User choose to check their message, the it will first be translated to English then checked for professional tone using the above check methods. 
 
 _User chatting in English_
 ![User chatting in English](https://i.imgur.com/yiX1aLI.png)
