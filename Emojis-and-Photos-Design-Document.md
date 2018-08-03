@@ -52,7 +52,7 @@ The shared photos page will grab all image links sent through chat messages and 
 
 ## Detailed Design
 ### Emojis in ChatServlet.java
-The emojis will be displayed in the chat after the user’s message has been successfully sent. The emojis can be sent as their own message or be included in a message with text and style. All the user has to do is type an alias within colons, such as :cat:, and the desired emoji will be displayed in the message.
+The emojis will be displayed in the chat after the user’s message has been successfully sent. The emojis can be sent as their own message or be included in a message with text and style. All the user has to do is type an alias within colons, such as `:cat:`, and the desired emoji, :cat:, will be displayed in the message.
 
 ChatServlet.java is parsing the alias to unicode, and then parsing the unicode to html in order to display in the chat messages. This is parsing is being done using the [vdurmont/emoji-java](https://github.com/vdurmont/emoji-java) library.
 
