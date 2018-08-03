@@ -1,10 +1,10 @@
 # Emojis and Photos in Chat
 
-_Status: Third Draft_
+_Status: Final Draft_
 
 _Author: Rebecca Ruvalcaba_
 
-_Last Updated: 2018-07-20_
+_Last Updated: 2018-08-01_
 
 ⚡️ - work in progress   |   💡 - stretch goal   |   💯  - completed
 
